@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Sora } from "next/font/google";
+import { Geist, Geist_Mono, Archivo } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/Primitives";
@@ -8,8 +8,8 @@ import { site } from "@/content/site";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
-// Sora for headings (geometric, echoes the logo), Geist for body copy, Geist Mono for small labels.
-const display = Sora({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
+// Archivo (variable weight + width) for heavy, wide display type; Geist for body copy; Geist Mono for small figures.
+const display = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-display", display: "swap" });
 const body = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF8" },
+    { media: "(prefers-color-scheme: light)", color: "#EEEBE3" },
     { media: "(prefers-color-scheme: dark)", color: "#070A0B" },
   ],
   colorScheme: "light dark",

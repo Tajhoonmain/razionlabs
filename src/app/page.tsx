@@ -1,65 +1,61 @@
-import { hero, about, services, projects, steps, stepsNote, systems, features } from "@/content/home";
+import "./home.css";
+import { hero, about, services, projects, steps, stepsNote, systems, features, promises } from "@/content/home";
 import { site } from "@/content/site";
-import { FadeIn, Appear } from "@/components/motion/Text";
-import { BannerThreads } from "@/components/fx/Backdrops";
-import { Showcase } from "@/components/home/Showcase";
-import { ServiceTabs } from "@/components/home/ServiceTabs";
+import { FadeIn } from "@/components/motion/Text";
+import { CaseTimeline } from "@/components/home/CaseTimeline";
+import { SolutionsStory } from "@/components/home/SolutionsStory";
+import { CaseReel } from "@/components/home/CaseReel";
+import { Pipeline } from "@/components/home/Pipeline";
+import { ContactForm } from "@/components/ContactForm";
 import { featureVisuals } from "@/components/home/Visuals";
+
+const storyItems = features.map((f) => {
+  const Visual = featureVisuals[f.visual];
+  return { id: f.id, kicker: f.kicker, title: f.title, text: f.text, points: f.points, visual: <Visual /> };
+});
 
 export default function Home() {
   return (
     <>
-      {/* Hero: split headline (ElevenLabs layout) + tabbed showcase */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__glow" aria-hidden="true" />
-        <div className="wrap">
-          <div className="hero__top">
-            <div>
-              <h1 id="hero-title" className="hero__title appear" style={{ animationDelay: "0.05s" }}>
-                {hero.title}
-                <br />
-                <span className="hl">{hero.accent}</span>
-              </h1>
+      {/* Hero: case timelines. Scrolling removes the wait. */}
+      <section className="hero" data-hero aria-labelledby="hero-title">
+        <div className="hero__stage">
+          <div className="wrap hero__wrap">
+            <p className="hero__kicker">{hero.badge}</p>
+            <h1 id="hero-title" className="hero__title appear" style={{ animationDelay: "0.05s" }}>
+              <span className="hero__l1">{hero.title}</span>
+              <span className="hero__l2">{hero.accent}</span>
+            </h1>
+            <div className="appear" style={{ animationDelay: "0.2s" }}>
+              <CaseTimeline />
             </div>
-            <Appear delay={0.15} className="hero__side">
-              <p>{hero.body}</p>
+            <div className="hero__strip appear" style={{ animationDelay: "0.3s" }}>
+              <p className="hero__body">{hero.body}</p>
               <div className="cta-row">
-                <a href={hero.primary.href} className="btn btn--primary" data-track="hero_discuss_project">
-                  {hero.primary.label}
+                <a href={hero.primary.href} className="btn btn--accent btn--lg" data-track="hero_discuss_project">
+                  {hero.primary.label} <span className="btn__arrow" aria-hidden="true">→</span>
                 </a>
-                <a href={hero.secondary.href} className="btn btn--ghost" data-track="hero_explore_capabilities">
+                <a href={hero.secondary.href} className="btn btn--ghost btn--lg" data-track="hero_explore_capabilities">
                   {hero.secondary.label}
                 </a>
               </div>
-            </Appear>
+            </div>
           </div>
-          <Appear delay={0.25}>
-            <Showcase />
-          </Appear>
         </div>
       </section>
 
-      {/* Systems strip */}
+      {/* Systems: a plain list, not a marquee */}
       <section className="systems" aria-labelledby="systems-title">
-        <div className="wrap systems__head">
-          <h2 id="systems-title">Built to connect with the systems you already run</h2>
-          <a href="#contact" className="btn btn--ghost btn--sm">
-            Ask about yours
-          </a>
+        <div className="wrap systems__row">
+          <h2 id="systems-title">Connects to the systems you already run</h2>
+          <p>{systems.join("  /  ")}</p>
         </div>
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee__track">
-            {[...systems, ...systems].map((s, i) => (
-              <span key={i}>{s}</span>
-            ))}
-          </div>
-        </div>
-        <p className="visually-hidden">{systems.join(", ")}</p>
       </section>
 
-      {/* About: centred statement + stats */}
+      {/* About */}
       <section className="section about" aria-labelledby="about-title">
         <div className="wrap">
+          <p className="kicker">{about.label}</p>
           <FadeIn>
             <h2 id="about-title" className="statement">
               {about.statement}
@@ -79,54 +75,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Solutions: alternating rows (Linq layout) */}
-      <section className="section" id="solutions" aria-labelledby="solutions-title">
+      {/* Solutions */}
+      <section className="section section--tint" id="solutions" aria-labelledby="solutions-title">
         <div className="wrap">
           <FadeIn className="section-head">
+            <p className="kicker">Solutions</p>
             <h2 id="solutions-title">
-              Four places operations lose time.
-              <br />
-              <span className="accent">Four ways we win it back.</span>
+              Four places operations lose time. <span className="mk">Four ways we win it back.</span>
             </h2>
           </FadeIn>
-          <div className="rows">
-            {features.map((f, i) => {
-              const Visual = featureVisuals[f.visual];
-              return (
-                <article key={f.id} className={`row${i % 2 ? " row--flip" : ""}`} aria-labelledby={`f-${f.id}`}>
-                  <FadeIn className="row__copy">
-                    <h3 id={`f-${f.id}`}>{f.title}</h3>
-                    <p>{f.text}</p>
-                    <ul className="ticks">
-                      {f.points.map((p) => (
-                        <li key={p}>{p}</li>
-                      ))}
-                    </ul>
-                  </FadeIn>
-                  <FadeIn delay={0.1} className="row__visual">
-                    <Visual />
-                  </FadeIn>
-                </article>
-              );
-            })}
-          </div>
+          <SolutionsStory items={storyItems} />
         </div>
       </section>
 
-      {/* Services: sticky tabs */}
-      <section className="section section--tint" id="services" aria-labelledby="services-title">
+      {/* Services: a flat colour block, six cells */}
+      <section className="section block-accent" id="services" aria-labelledby="services-title">
         <div className="wrap">
           <FadeIn className="section-head section-head--split">
             <div>
-              <h2 id="services-title">
-                Six services. <span className="accent">One engineering team.</span>
-              </h2>
+              <p className="kicker">Services</p>
+              <h2 id="services-title">Six services. One engineering team.</h2>
             </div>
             <p>From the first look at your data to software your team keeps, the same engineers carry the work through.</p>
           </FadeIn>
-          <FadeIn>
-            <ServiceTabs items={services} />
-          </FadeIn>
+          <ul className="svc">
+            {services.map((s, i) => (
+              <li key={s.name}>
+                <a href="#contact" className="svc__cell" data-track={`service_${i + 1}_discuss`}>
+                  <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.name}</h3>
+                  <p>{s.text}</p>
+                  <p className="svc__out">
+                    <span aria-hidden="true">→</span> {s.outcome}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -135,76 +120,68 @@ export default function Home() {
         <div className="wrap">
           <FadeIn className="section-head section-head--split">
             <div>
+              <p className="kicker">Projects</p>
               <h2 id="work-title">
-                The kind of work <span className="accent">we deliver.</span>
+                The kind of work <span className="mk">we deliver.</span>
               </h2>
             </div>
             <p>Typical engagements, described plainly. Client case studies will be added once approved.</p>
           </FadeIn>
-          <ul className="projects">
-            {projects.map((p, i) => (
-              <FadeIn as="li" key={p.name} delay={(i % 2) * 0.08} className="project">
-                <div className="project__art" aria-hidden="true">
-                  <span className="project__num">0{i + 1}</span>
-                  <span className={`project__shape project__shape--${i + 1}`} />
-                </div>
-                <div className="project__body">
-                  <p className="chip">{p.sector}</p>
-                  <h3>{p.name}</h3>
-                  <dl>
-                    <div>
-                      <dt>Problem</dt>
-                      <dd>{p.problem}</dd>
-                    </div>
-                    <div>
-                      <dt>What we built</dt>
-                      <dd>{p.solution}</dd>
-                    </div>
-                  </dl>
-                </div>
-              </FadeIn>
-            ))}
-          </ul>
+          <FadeIn>
+            <CaseReel items={projects} />
+          </FadeIn>
         </div>
       </section>
 
-      {/* How we deliver */}
-      <section className="section section--tint" id="process" aria-labelledby="process-title">
+      {/* Process */}
+      <section className="section stage" id="process" data-dark aria-labelledby="process-title">
         <div className="wrap">
           <FadeIn className="section-head section-head--split">
             <div>
-              <h2 id="process-title">
-                Five steps, <span className="accent">measured from day one.</span>
-              </h2>
+              <p className="kicker">How we deliver</p>
+              <h2 id="process-title">Five steps, measured from day one.</h2>
             </div>
             <p>{stepsNote}</p>
           </FadeIn>
-          <ol className="steps">
-            {steps.map((s, i) => (
-              <FadeIn as="li" key={s.title} delay={i * 0.07} className="step">
-                <span className="step__num">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+          <Pipeline steps={steps} />
+        </div>
+      </section>
+
+      {/* Why */}
+      <section className="section why" aria-labelledby="why-title">
+        <div className="wrap">
+          <FadeIn className="section-head">
+            <p className="kicker">Why Razion Labs</p>
+            <h2 id="why-title">
+              Built to be measured, <span className="mk">used, and kept.</span>
+            </h2>
+          </FadeIn>
+          <ol className="why__list">
+            {promises.map((p, i) => (
+              <FadeIn as="li" key={p.title} delay={i * 0.1} className="why__item">
+                <span className="why__num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
               </FadeIn>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* Black call-to-action band */}
-      <section className="wrap banner-section" aria-labelledby="banner-title">
-        <div className="banner" id="contact">
-          <BannerThreads />
-          <div className="banner__content">
-            <h2 id="banner-title">
-              Engineers ready to start <span className="hl hl--dark">on your process.</span>
-            </h2>
-            <div className="cta-row">
-              <a href={`mailto:${site.email}`} className="btn btn--on-dark" data-track="banner_email">
-                {site.email}
-              </a>
-            </div>
+      {/* Contact */}
+      <section className="cta block-accent" id="contact" aria-labelledby="cta-title">
+        <div className="wrap cta__grid">
+          <div className="cta__copy">
+            <p className="kicker">Start here</p>
+            <h2 id="cta-title">Engineers ready to start on your process.</h2>
+            <p className="cta__lead">Tell us about the process or system you want to improve. An engineer replies within two working days.</p>
+            <a href={`mailto:${site.email}`} className="cta__mail" data-track="cta_email">
+              {site.email}
+            </a>
           </div>
+          <ContactForm />
         </div>
       </section>
     </>
