@@ -114,28 +114,6 @@ export const contact = {
   text: "Tell us about the process or system you want to improve. An engineer replies within two working days.",
 };
 
-/** Hero showcase tabs (ElevenLabs-style switcher). */
-export const showcase = [
-  {
-    id: "mining",
-    label: "Process mining",
-    title: "See where work actually waits",
-    text: "Your system logs, replayed as a live map of how orders really flow.",
-  },
-  {
-    id: "agents",
-    label: "AI agents",
-    title: "Routine requests, handled end to end",
-    text: "Assistants that act in your systems and ask a person before anything important.",
-  },
-  {
-    id: "automation",
-    label: "Automation",
-    title: "Documents in, clean data out",
-    text: "Invoices read, matched and entered, with anything unclear sent to a person.",
-  },
-] as const;
-
 /** Systems we connect to (shown as plain names, not logos). */
 export const systems = [
   "SAP",

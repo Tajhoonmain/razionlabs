@@ -16,6 +16,8 @@ export function Header() {
   const [lastPath, setLastPath] = useState(pathname);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // True while a dark section ([data-dark]) sits behind the header; the header then switches to light-on-dark.
+  const [overDark, setOverDark] = useState(pathname === "/");
   const [hover, setHover] = useState<string | null>(null);
   const menuId = useId();
   const { scrollY } = useScroll();
@@ -25,7 +27,19 @@ export function Header() {
     setOpen(false);
   }
 
+  const detectDark = () => {
+    const probe = 34;
+    return Array.from(document.querySelectorAll("[data-dark]")).some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= probe && r.bottom > probe;
+    });
+  };
+  useEffect(() => {
+    setOverDark(detectDark());
+  }, [pathname]);
+
   useMotionValueEvent(scrollY, "change", (y) => {
+    setOverDark(detectDark());
     const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 24);
     setHidden(y > 240 && y > prev && !open);
@@ -47,7 +61,7 @@ export function Header() {
   return (
     <>
       <motion.header
-        className={`site-header${scrolled ? " is-scrolled" : ""}`}
+        className={`site-header${scrolled ? " is-scrolled" : ""}${overDark && !open ? " is-dark" : ""}`}
         animate={{ y: hidden ? "-110%" : "0%" }}
         transition={{ duration: 0.35, ease: EASE }}
         // Keyboard users must always reach the header.
