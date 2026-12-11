@@ -95,7 +95,7 @@ export function CaseTimeline() {
           {[0, 5, 10, 15, 20].map((d) => (
             <li key={d} style={{ left: `${d * UNIT}%` }}>
               {d}
-              {d === 20 ? " days" : ""}
+              {d === 0 ? " days" : ""}
             </li>
           ))}
         </ul>

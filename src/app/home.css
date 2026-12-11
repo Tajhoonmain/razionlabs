@@ -251,3 +251,25 @@ h1, h2 { font-weight: 800; font-stretch: 112%; letter-spacing: -0.04em; line-hei
 .form__status--err { border-radius: 0; }
 .wordmark__fill { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--c-ink); }
 .wordmark__outline { -webkit-text-stroke: 1px var(--c-line-strong); }
+
+/* ---------- Phone hero ---------- */
+@media (max-width: 559px) {
+  .hero__title { font-size: clamp(2.2rem, 11.5vw, 3.2rem); line-height: 0.96; }
+  /* Four labels cannot fit on one narrow bar; keep the one that matters. */
+  .tl__mark--start, .tl__mark--after { display: none; }
+  .tl__legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.78rem; }
+  .tl__foot { gap: 0.7rem; }
+  .tl__how { font-size: 0.88rem; }
+  /* Two compact buttons side by side instead of two full-width slabs. */
+  .hero__strip .cta-row { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0.5rem; }
+  .hero__strip .btn { width: auto; min-height: 46px; padding: 0.5rem 0.6rem; font-size: 0.9rem; line-height: 1.15; white-space: normal; text-align: center; }
+}
+@media (max-width: 559px) and (max-height: 760px) {
+  .hero__title { font-size: clamp(1.9rem, 9.5vw, 2.6rem); }
+  .tl__row:nth-child(n + 8) { display: none; }
+  .tl__legend { display: none; }
+}
+@media (max-width: 559px) and (max-height: 640px) {
+  .tl__row:nth-child(n + 6) { display: none; }
+  .tl__how { display: none; }
+}
