@@ -114,24 +114,12 @@ export const contact = {
   text: "Tell us about the process or system you want to improve. An engineer replies within two working days.",
 };
 
-/** Systems we connect to (shown as plain names, not logos). */
-export const systems = [
-  "SAP",
-  "Salesforce",
-  "ServiceNow",
-  "Microsoft 365",
-  "Dynamics 365",
-  "Oracle",
-  "Workday",
-  "HubSpot",
-  "Snowflake",
-  "Databricks",
-  "PostgreSQL",
-  "Azure",
-  "AWS",
-  "Google Cloud",
-  "Jira",
-  "Zendesk",
+/** Systems we connect to, grouped by what they do (shown as plain names, not logos). */
+export const systemGroups = [
+  { name: "ERP & finance", items: ["SAP", "Oracle", "Dynamics 365", "Workday"] },
+  { name: "Customer & service", items: ["Salesforce", "HubSpot", "ServiceNow", "Zendesk"] },
+  { name: "Data platforms", items: ["Snowflake", "Databricks", "PostgreSQL"] },
+  { name: "Cloud & work tools", items: ["Azure", "AWS", "Google Cloud", "Microsoft 365", "Jira"] },
 ];
 
 /** Alternating feature rows (Linq-style), one per solution area. */

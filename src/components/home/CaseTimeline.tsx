@@ -69,6 +69,12 @@ export function CaseTimeline() {
   return (
     <div className="tl" ref={rootRef} style={css({ "--p": 0 })}>
       <div className="tl__chart" aria-hidden="true" onPointerLeave={() => setHover(null)}>
+        <div className="tl__marks" style={css({ "--s": cases[0].s, "--W": cases[0].W, "--b": cases[0].d0 + cases[0].d1, "--u": `${UNIT}%` })}>
+          <span className="tl__mark tl__mark--start">Ordered</span>
+          <span className="tl__mark tl__mark--wait">Waiting for approval</span>
+          <span className="tl__mark tl__mark--after" style={css({ "--a": 0 })}>Approved</span>
+          <span className="tl__mark tl__mark--after" style={css({ "--a": cases[0].d2 + cases[0].d3 })}>Paid</span>
+        </div>
         {cases.map((c, i) => (
           <div
             key={c.id}
@@ -97,20 +103,36 @@ export function CaseTimeline() {
 
       <div className="tl__foot">
         <p className="tl__read" aria-hidden="true">
-          <span className="tl__label">Average cycle time</span>
+          <span className="tl__label">Average time from order to payment</span>
           <span className="tl__num">
             <span ref={cycleRef}>{cycle(0).toFixed(1)}</span>
             <small>days</small>
           </span>
         </p>
-        <ul className="tl__legend" aria-hidden="true">
-          <li><i className="tl__k tl__k--work" />Working</li>
-          <li><i className="tl__k tl__k--wait" />Waiting</li>
-          <li><i className="tl__k tl__k--step" />Approval</li>
-        </ul>
-        <p className="tl__cap" aria-hidden="true">
-          {hovered ? `Order ${hovered.id} · waited ${waited} days for approval` : "Each bar is one order. Hover a row. Illustrative data."}
+        <p className="tl__how" aria-hidden="true">
+          {hovered ? (
+            <span>
+              <b>Order {hovered.id}:</b> waited {waited} days for approval before anyone could act on it.
+            </span>
+          ) : (
+            <>
+              <span className="tl__how-a">
+                <b>How to read this.</b> Each bar is one customer order, from placed to paid. Black is time spent working on it. Orange is time it
+                sits waiting for approval. <b>Scroll to remove the wait.</b>
+              </span>
+              <span className="tl__how-b">
+                <b>Same orders, wait removed.</b> The average falls from {cycle(0).toFixed(1)} to {cycle(1).toFixed(1)} days. Finding waits like
+                this, and removing them, is the work we do.
+              </span>
+            </>
+          )}
         </p>
+        <ul className="tl__legend" aria-hidden="true">
+          <li><i className="tl__k tl__k--work" />Working on it</li>
+          <li><i className="tl__k tl__k--wait" />Waiting</li>
+          <li><i className="tl__k tl__k--step" />Approval step</li>
+        </ul>
+        <p className="tl__note" aria-hidden="true">Illustrative data. Hover a bar to see one order.</p>
       </div>
       <p className="visually-hidden">
         An illustrative chart of order timelines. Orders spend several days waiting for approval. As you scroll, most of that waiting is removed and

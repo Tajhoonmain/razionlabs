@@ -1,5 +1,5 @@
-import "./home.css";
-import { hero, about, services, projects, steps, stepsNote, systems, features, promises } from "@/content/home";
+import Link from "next/link";
+import { hero, about, services, projects, steps, stepsNote, systemGroups, features, promises } from "@/content/home";
 import { site } from "@/content/site";
 import { FadeIn } from "@/components/motion/Text";
 import { CaseTimeline } from "@/components/home/CaseTimeline";
@@ -44,11 +44,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Systems: a plain list, not a marquee */}
-      <section className="systems" aria-labelledby="systems-title">
-        <div className="wrap systems__row">
-          <h2 id="systems-title">Connects to the systems you already run</h2>
-          <p>{systems.join("  /  ")}</p>
+      {/* Integrations: grouped by what the system does */}
+      <section className="section section--tight" aria-labelledby="systems-title">
+        <div className="wrap">
+          <FadeIn className="section-head section-head--split">
+            <div>
+              <p className="kicker">Integrations</p>
+              <h2 id="systems-title">Connects to the systems you already run.</h2>
+            </div>
+            <div className="sys__aside">
+              <p>The platforms we connect to most often. Don&apos;t see yours? Ask us.</p>
+              <a href="#contact" className="link-arrow">
+                Ask about yours <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </FadeIn>
+          <FadeIn>
+            <div className="sys">
+              {systemGroups.map((g) => (
+                <div key={g.name} className="sys__col">
+                  <h3>{g.name}</h3>
+                  <ul>
+                    {g.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -88,30 +112,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services: a flat colour block, six cells */}
-      <section className="section block-accent" id="services" aria-labelledby="services-title">
+      {/* Services: ruled list, same language as the project case files */}
+      <section className="section" id="services" aria-labelledby="services-title">
         <div className="wrap">
           <FadeIn className="section-head section-head--split">
             <div>
               <p className="kicker">Services</p>
-              <h2 id="services-title">Six services. One engineering team.</h2>
+              <h2 id="services-title">
+                Six services. <span className="mk">One engineering team.</span>
+              </h2>
             </div>
             <p>From the first look at your data to software your team keeps, the same engineers carry the work through.</p>
           </FadeIn>
-          <ul className="svc">
-            {services.map((s, i) => (
-              <li key={s.name}>
-                <a href="#contact" className="svc__cell" data-track={`service_${i + 1}_discuss`}>
-                  <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{s.name}</h3>
-                  <p>{s.text}</p>
-                  <p className="svc__out">
-                    <span aria-hidden="true">→</span> {s.outcome}
-                  </p>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <FadeIn>
+            <ul className="svc">
+              {services.map((s, i) => (
+                <li key={s.name}>
+                  <a href="#contact" className="svc__row" data-track={`service_${i + 1}_discuss`}>
+                    <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
+                    <h3>{s.name}</h3>
+                    <p className="svc__text">{s.text}</p>
+                    <p className="svc__out">
+                      <span>{s.outcome}</span>
+                      <b aria-hidden="true">→</b>
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
         </div>
       </section>
 
@@ -125,7 +154,12 @@ export default function Home() {
                 The kind of work <span className="mk">we deliver.</span>
               </h2>
             </div>
-            <p>Typical engagements, described plainly. Client case studies will be added once approved.</p>
+            <div className="sys__aside">
+              <p>Typical engagements, described plainly.</p>
+              <Link href="/case-studies" className="link-arrow" data-track="projects_case_studies">
+                See case studies <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </FadeIn>
           <FadeIn>
             <CaseReel items={projects} />

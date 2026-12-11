@@ -38,7 +38,6 @@ const REDIRECTS: [string, string][] = [
   ["/solutions/:slug*", "/#solutions"],
   ["/industries", "/#solutions"],
   ["/work", "/#work"],
-  ["/case-studies", "/#work"],
   ["/portfolio", "/#work"],
   ["/contact", "/#contact"],
   ["/contact-us", "/#contact"],

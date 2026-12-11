@@ -2,10 +2,10 @@
    Razion Labs — light and dark themes. Black/white ink, turquoise accent.
    ========================================================================== */
 :root {
-  --c-bg: #eeebe3;
-  --c-bg-2: #e5e1d6;
-  --c-surface: #f7f5ef;
-  --c-surface-2: #f1eee6;
+  --c-bg: #ffffff;
+  --c-bg-2: #f6f6f4;
+  --c-surface: #ffffff;
+  --c-surface-2: #f7f7f6;
   --c-ink: #0e0f0f;
   --c-ink-2: #1c1f20;
   --c-text: #0e0f0f;
@@ -47,8 +47,8 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Theme-dependent tokens (light values; dark values below). */
   --c-card: #ffffff;
-  --c-header: rgb(238 235 227 / 0.8);
-  --c-header-strong: rgb(238 235 227 / 0.94);
+  --c-header: rgb(255 255 255 / 0.8);
+  --c-header-strong: rgb(255 255 255 / 0.94);
   --c-btn: #0e0f0f;
   --c-btn-fg: #ffffff;
   --c-btn-hover: #262a2b;
