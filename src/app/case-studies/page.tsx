@@ -33,7 +33,7 @@ export default function CaseStudiesPage() {
       <section className="section cs-list" aria-label="Case studies">
         <div className="wrap">
           {caseStudies.map((c, i) => (
-            <FadeIn as="section" key={c.id} className="cs" >
+            <FadeIn key={c.id} className="cs">
               <article aria-labelledby={`${c.id}-title`} className="cs__inner">
                 <header className="cs__head">
                   <span className="cs__n" aria-hidden="true">
@@ -76,12 +76,14 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      <section className="cta block-accent" aria-labelledby="cs-cta-title">
-        <div className="wrap cs-cta">
-          <h2 id="cs-cta-title">Have a process like these?</h2>
-          <Link href="/#contact" className="btn btn--primary btn--lg" data-track="case_studies_discuss_project">
-            Discuss a project <span className="btn__arrow" aria-hidden="true">→</span>
-          </Link>
+      <section className="section cs-cta" aria-labelledby="cs-cta-title">
+        <div className="wrap">
+          <div className="cs-cta__card">
+            <h2 id="cs-cta-title">Have a process like these?</h2>
+            <Link href="/#contact" className="btn btn--on-dark btn--lg" data-track="case_studies_discuss_project">
+              Discuss a project <span className="btn__arrow" aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
     </>

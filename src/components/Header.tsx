@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useState } from "react";
 import { primaryNav } from "@/content/site";
 import { Logo } from "./Logo";
@@ -14,36 +14,12 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  // True while a dark section ([data-dark]) sits behind the header; the header then switches to light-on-dark.
-  const [overDark, setOverDark] = useState(pathname === "/");
-  const [hover, setHover] = useState<string | null>(null);
   const menuId = useId();
-  const { scrollY } = useScroll();
 
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setOpen(false);
   }
-
-  const detectDark = () => {
-    const probe = 34;
-    return Array.from(document.querySelectorAll("[data-dark]")).some((el) => {
-      const r = el.getBoundingClientRect();
-      return r.top <= probe && r.bottom > probe;
-    });
-  };
-  useEffect(() => {
-    setOverDark(detectDark());
-  }, [pathname]);
-
-  useMotionValueEvent(scrollY, "change", (y) => {
-    setOverDark(detectDark());
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 24);
-    setHidden(y > 240 && y > prev && !open);
-  });
 
   useEffect(() => {
     if (!open) return;
@@ -60,47 +36,34 @@ export function Header() {
 
   return (
     <>
-      <motion.header
-        className={`site-header${scrolled ? " is-scrolled" : ""}${overDark && !open ? " is-dark" : ""}`}
-        animate={{ y: hidden ? "-110%" : "0%" }}
-        transition={{ duration: 0.35, ease: EASE }}
-        // Keyboard users must always reach the header.
-        onFocusCapture={() => setHidden(false)}
-      >
+      <header className="site-header">
         <div className="wrap site-header__inner">
-          <Logo />
-          <nav className="nav" aria-label="Primary" onPointerLeave={() => setHover(null)}>
-            <ul>
-              {primaryNav.map((item) => (
-                <li key={item.href} onPointerEnter={() => setHover(item.href)}>
-                  <Link href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
-                    {hover === item.href && (
-                      <motion.span layoutId="nav-hover" className="nav__pill" transition={{ type: "spring", stiffness: 500, damping: 38 }} />
-                    )}
-                    <span className="nav__label">{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="site-header__left">
+            <Logo />
+            <nav className="nav" aria-label="Primary">
+              <ul>
+                {primaryNav.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
           <div className="site-header__actions">
             <ThemeToggle />
             <Link href="/#contact" className="btn btn--primary btn--sm site-header__cta" data-track="header_discuss_project">
               Discuss a project
             </Link>
-            <button
-              type="button"
-              className="menu-btn"
-              aria-expanded={open}
-              aria-controls={menuId}
-              onClick={() => setOpen((v) => !v)}
-            >
+            <button type="button" className="menu-btn" aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((v) => !v)}>
               <span className="menu-btn__icon" aria-hidden="true" />
               <span className="visually-hidden">{open ? "Close menu" : "Open menu"}</span>
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (

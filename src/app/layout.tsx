@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Archivo } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/Primitives";
@@ -9,9 +9,8 @@ import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 import "./home.css";
 
-// Archivo (variable weight + width) for heavy, wide display type; Geist for body copy; Geist Mono for small figures.
-const display = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-display", display: "swap" });
-const body = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
+// Inter at light weights for display and body; Geist Mono for small labels.
+const body = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -27,15 +26,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#070A0B" },
+    { media: "(prefers-color-scheme: light)", color: "#FDFCFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0B0B" },
   ],
   colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.locale} className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={site.locale} className={`${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available before paint so no-JS fallbacks only apply without it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" + themeInitScript }} />
@@ -45,10 +44,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
+        <div className="frame">
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+        </div>
         <AnalyticsProvider />
         <JsonLd
           data={{

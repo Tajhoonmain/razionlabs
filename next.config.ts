@@ -23,8 +23,7 @@ const securityHeaders = [
 ];
 
 /**
- * 301 redirects: the site is a single page, so former pages and common
- * alternative URLs point at the matching home-page section.
+ * 301 redirects: common alternative URLs point at the matching page.
  */
 const REDIRECTS: [string, string][] = [
   ["/home", "/"],
@@ -32,13 +31,12 @@ const REDIRECTS: [string, string][] = [
   ["/index.html", "/"],
   ["/about", "/"],
   ["/about-us", "/"],
-  ["/services", "/#services"],
-  ["/services/:slug*", "/#services"],
-  ["/solutions", "/#solutions"],
-  ["/solutions/:slug*", "/#solutions"],
-  ["/industries", "/#solutions"],
-  ["/work", "/#work"],
-  ["/portfolio", "/#work"],
+  ["/services/:slug+", "/services"],
+  ["/solutions/:slug+", "/solutions"],
+  ["/industries", "/solutions"],
+  ["/work", "/projects"],
+  ["/portfolio", "/projects"],
+  ["/process", "/how-we-deliver"],
   ["/contact", "/#contact"],
   ["/contact-us", "/#contact"],
   ["/privacy", "/legal/privacy"],

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { footerNav, site } from "@/content/site";
 import { Logo } from "./Logo";
-import { Wordmark } from "./motion/Wordmark";
 
 export function Footer() {
   return (
@@ -10,6 +9,7 @@ export function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <Logo />
+            <p>AI engineering, process mining and intelligent automation.</p>
             <a href={`mailto:${site.email}`} className="footer-mail">
               {site.email}
             </a>
@@ -35,7 +35,6 @@ export function Footer() {
           </span>
         </div>
       </div>
-      <Wordmark />
     </footer>
   );
 }

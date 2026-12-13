@@ -1,39 +1,36 @@
 import Link from "next/link";
-import { hero, about, services, projects, steps, stepsNote, systemGroups, features, promises } from "@/content/home";
+import { hero, about, services, solutions, projects, steps, stepsNote, systemGroups } from "@/content/home";
 import { site } from "@/content/site";
 import { FadeIn } from "@/components/motion/Text";
-import { CaseTimeline } from "@/components/home/CaseTimeline";
-import { SolutionsStory } from "@/components/home/SolutionsStory";
+import { HeroStage, type StageGroup } from "@/components/home/HeroStage";
 import { CaseReel } from "@/components/home/CaseReel";
-import { Pipeline } from "@/components/home/Pipeline";
 import { ContactForm } from "@/components/ContactForm";
-import { featureVisuals } from "@/components/home/Visuals";
+import { ServicesGrid, SolutionCards, StepsGrid, WhyGrid } from "@/components/home/Sections";
 
-const storyItems = features.map((f) => {
-  const Visual = featureVisuals[f.visual];
-  return { id: f.id, kicker: f.kicker, title: f.title, text: f.text, points: f.points, visual: <Visual /> };
-});
+const stageGroups: StageGroup[] = [
+  { id: "solutions", label: "Solutions", items: solutions.map((s) => ({ title: s.name, text: s.text, href: "/solutions" })) },
+  { id: "services", label: "Services", items: services.map((s) => ({ title: s.name, text: s.text, href: "/services" })) },
+  { id: "delivery", label: "How we deliver", items: steps.map((s) => ({ title: s.title, text: s.text, href: "/how-we-deliver" })) },
+];
 
 export default function Home() {
   return (
     <>
-      {/* Hero: case timelines. Scrolling removes the wait. */}
-      <section className="hero" data-hero aria-labelledby="hero-title">
-        <div className="hero__stage">
-          <div className="wrap hero__wrap">
-            <p className="hero__kicker">{hero.badge}</p>
-            <h1 id="hero-title" className="hero__title appear" style={{ animationDelay: "0.05s" }}>
-              <span className="hero__l1">{hero.title}</span>
-              <span className="hero__l2">{hero.accent}</span>
-            </h1>
-            <div className="appear" style={{ animationDelay: "0.2s" }}>
-              <CaseTimeline />
+      {/* Hero */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="wrap">
+          <div className="hero__top">
+            <div>
+              <p className="pill-badge appear">{hero.badge}</p>
+              <h1 id="hero-title" className="appear" style={{ animationDelay: "0.05s" }}>
+                {hero.title} <span className="mk">{hero.accent}</span>
+              </h1>
             </div>
-            <div className="hero__strip appear" style={{ animationDelay: "0.3s" }}>
-              <p className="hero__body">{hero.body}</p>
+            <div className="hero__side appear" style={{ animationDelay: "0.15s" }}>
+              <p>{hero.body}</p>
               <div className="cta-row">
-                <a href={hero.primary.href} className="btn btn--accent btn--lg" data-track="hero_discuss_project">
-                  {hero.primary.label} <span className="btn__arrow" aria-hidden="true">→</span>
+                <a href={hero.primary.href} className="btn btn--primary btn--lg" data-track="hero_discuss_project">
+                  {hero.primary.label}
                 </a>
                 <a href={hero.secondary.href} className="btn btn--ghost btn--lg" data-track="hero_explore_capabilities">
                   {hero.secondary.label}
@@ -41,28 +38,28 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <div className="appear" style={{ animationDelay: "0.25s" }}>
+            <HeroStage groups={stageGroups} />
+          </div>
         </div>
       </section>
 
-      {/* Integrations: grouped by what the system does */}
-      <section className="section section--tight" aria-labelledby="systems-title">
+      {/* Integrations */}
+      <section className="sec" aria-labelledby="systems-title">
         <div className="wrap">
-          <FadeIn className="section-head section-head--split">
+          <FadeIn className="sh">
             <div>
-              <p className="kicker">Integrations</p>
               <h2 id="systems-title">Connects to the systems you already run.</h2>
+              <p className="sh__sub">The platforms we connect to most often. Don&apos;t see yours? Ask us.</p>
             </div>
-            <div className="sys__aside">
-              <p>The platforms we connect to most often. Don&apos;t see yours? Ask us.</p>
-              <a href="#contact" className="link-arrow">
-                Ask about yours <span aria-hidden="true">→</span>
-              </a>
-            </div>
+            <a href="#contact" className="btn btn--ghost">
+              Ask about yours
+            </a>
           </FadeIn>
           <FadeIn>
-            <div className="sys">
+            <div className="cells cells--4">
               {systemGroups.map((g) => (
-                <div key={g.name} className="sys__col">
+                <div key={g.name} className="cell cell--sys">
                   <h3>{g.name}</h3>
                   <ul>
                     {g.items.map((it) => (
@@ -77,7 +74,7 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section className="section about" aria-labelledby="about-title">
+      <section className="sec" aria-labelledby="about-title">
         <div className="wrap">
           <p className="kicker">{about.label}</p>
           <FadeIn>
@@ -85,81 +82,74 @@ export default function Home() {
               {about.statement}
             </h2>
           </FadeIn>
-          <dl className="stats">
-            {about.stats.map((s, i) => (
-              <FadeIn key={s.label} delay={i * 0.08} className="stats__item">
-                <dt>
-                  <span className="stats__num">{s.value}</span>
-                  {s.label}
-                </dt>
-                <dd>{s.text}</dd>
-              </FadeIn>
-            ))}
-          </dl>
+          <FadeIn>
+            <dl className="cells cells--3 stats">
+              {about.stats.map((s) => (
+                <div key={s.label} className="cell">
+                  <dt>
+                    <span className="stats__num">{s.value}</span>
+                    <span className="stats__label">{s.label}</span>
+                  </dt>
+                  <dd>{s.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </FadeIn>
         </div>
       </section>
 
       {/* Solutions */}
-      <section className="section section--tint" id="solutions" aria-labelledby="solutions-title">
+      <section className="sec" id="solutions" aria-labelledby="solutions-title">
         <div className="wrap">
-          <FadeIn className="section-head">
-            <p className="kicker">Solutions</p>
-            <h2 id="solutions-title">
-              Four places operations lose time. <span className="mk">Four ways we win it back.</span>
-            </h2>
+          <FadeIn className="sh">
+            <div>
+              <h2 id="solutions-title">
+                Four places operations lose time. <span className="mk">Four ways we win it back.</span>
+              </h2>
+            </div>
+            <Link href="/solutions" className="btn btn--ghost">
+              All solutions
+            </Link>
           </FadeIn>
-          <SolutionsStory items={storyItems} />
+          <FadeIn>
+            <SolutionCards />
+          </FadeIn>
         </div>
       </section>
 
-      {/* Services: ruled list, same language as the project case files */}
-      <section className="section" id="services" aria-labelledby="services-title">
+      {/* Services */}
+      <section className="sec" id="services" aria-labelledby="services-title">
         <div className="wrap">
-          <FadeIn className="section-head section-head--split">
+          <FadeIn className="sh">
             <div>
-              <p className="kicker">Services</p>
               <h2 id="services-title">
                 Six services. <span className="mk">One engineering team.</span>
               </h2>
+              <p className="sh__sub">From the first look at your data to software your team keeps, the same engineers carry the work through.</p>
             </div>
-            <p>From the first look at your data to software your team keeps, the same engineers carry the work through.</p>
+            <Link href="/services" className="btn btn--ghost">
+              All services
+            </Link>
           </FadeIn>
           <FadeIn>
-            <ul className="svc">
-              {services.map((s, i) => (
-                <li key={s.name}>
-                  <a href="#contact" className="svc__row" data-track={`service_${i + 1}_discuss`}>
-                    <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
-                    <h3>{s.name}</h3>
-                    <p className="svc__text">{s.text}</p>
-                    <p className="svc__out">
-                      <span>{s.outcome}</span>
-                      <b aria-hidden="true">→</b>
-                    </p>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <ServicesGrid />
           </FadeIn>
         </div>
       </section>
 
       {/* Projects */}
-      <section className="section" id="work" aria-labelledby="work-title">
+      <section className="sec" id="work" aria-labelledby="work-title">
         <div className="wrap">
-          <FadeIn className="section-head section-head--split">
+          <FadeIn className="sh">
             <div>
-              <p className="kicker">Projects</p>
               <h2 id="work-title">
                 The kind of work <span className="mk">we deliver.</span>
               </h2>
+              <p className="sh__sub">Typical engagements, described plainly.</p>
             </div>
-            <div className="sys__aside">
-              <p>Typical engagements, described plainly.</p>
-              <Link href="/case-studies" className="link-arrow" data-track="projects_case_studies">
-                See case studies <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+            <Link href="/projects" className="btn btn--ghost" data-track="projects_all">
+              All projects
+            </Link>
           </FadeIn>
           <FadeIn>
             <CaseReel items={projects} />
@@ -168,54 +158,52 @@ export default function Home() {
       </section>
 
       {/* Process */}
-      <section className="section stage" id="process" data-dark aria-labelledby="process-title">
+      <section className="sec" id="process" aria-labelledby="process-title">
         <div className="wrap">
-          <FadeIn className="section-head section-head--split">
+          <FadeIn className="sh">
             <div>
-              <p className="kicker">How we deliver</p>
               <h2 id="process-title">Five steps, measured from day one.</h2>
+              <p className="sh__sub">{stepsNote}</p>
             </div>
-            <p>{stepsNote}</p>
+            <Link href="/how-we-deliver" className="btn btn--ghost">
+              How we deliver
+            </Link>
           </FadeIn>
-          <Pipeline steps={steps} />
+          <FadeIn>
+            <StepsGrid />
+          </FadeIn>
         </div>
       </section>
 
       {/* Why */}
-      <section className="section why" aria-labelledby="why-title">
+      <section className="sec" aria-labelledby="why-title">
         <div className="wrap">
-          <FadeIn className="section-head">
-            <p className="kicker">Why Razion Labs</p>
-            <h2 id="why-title">
-              Built to be measured, <span className="mk">used, and kept.</span>
-            </h2>
+          <FadeIn className="sh">
+            <div>
+              <h2 id="why-title">
+                Built to be measured, <span className="mk">used, and kept.</span>
+              </h2>
+            </div>
           </FadeIn>
-          <ol className="why__list">
-            {promises.map((p, i) => (
-              <FadeIn as="li" key={p.title} delay={i * 0.1} className="why__item">
-                <span className="why__num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </FadeIn>
-            ))}
-          </ol>
+          <FadeIn>
+            <WhyGrid />
+          </FadeIn>
         </div>
       </section>
 
       {/* Contact */}
-      <section className="cta block-accent" id="contact" aria-labelledby="cta-title">
-        <div className="wrap cta__grid">
-          <div className="cta__copy">
-            <p className="kicker">Start here</p>
-            <h2 id="cta-title">Engineers ready to start on your process.</h2>
-            <p className="cta__lead">Tell us about the process or system you want to improve. An engineer replies within two working days.</p>
-            <a href={`mailto:${site.email}`} className="cta__mail" data-track="cta_email">
-              {site.email}
-            </a>
+      <section className="sec sec--cta" id="contact" aria-labelledby="cta-title">
+        <div className="wrap">
+          <div className="cta-card">
+            <div className="cta-card__copy">
+              <h2 id="cta-title">Engineers ready to start on your process.</h2>
+              <p>Tell us about the process or system you want to improve. An engineer replies within two working days.</p>
+              <a href={`mailto:${site.email}`} className="cta-card__mail" data-track="cta_email">
+                {site.email}
+              </a>
+            </div>
+            <ContactForm />
           </div>
-          <ContactForm />
         </div>
       </section>
     </>

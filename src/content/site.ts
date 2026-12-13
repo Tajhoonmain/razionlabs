@@ -28,22 +28,22 @@ export const site = {
 export type NavItem = { href: string; label: string };
 
 export const primaryNav: NavItem[] = [
-  { href: "/#services", label: "Services" },
-  { href: "/#solutions", label: "Solutions" },
-  { href: "/#work", label: "Projects" },
+  { href: "/services", label: "Services" },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/projects", label: "Projects" },
   { href: "/case-studies", label: "Case studies" },
-  { href: "/#process", label: "How we deliver" },
+  { href: "/how-we-deliver", label: "How we deliver" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Explore",
     items: [
-      { href: "/#services", label: "Services" },
-      { href: "/#solutions", label: "Solutions" },
-      { href: "/#work", label: "Projects" },
+      { href: "/services", label: "Services" },
+      { href: "/solutions", label: "Solutions" },
+      { href: "/projects", label: "Projects" },
       { href: "/case-studies", label: "Case studies" },
-      { href: "/#process", label: "How we deliver" },
+      { href: "/how-we-deliver", label: "How we deliver" },
       { href: "/#contact", label: "Contact" },
     ],
   },

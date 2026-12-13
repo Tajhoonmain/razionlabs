@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { Appear, SplitReveal } from "./motion/Text";
-import { Aurora } from "./fx/Aurora";
 
 export function Eyebrow({ num, children }: { num?: string; children: React.ReactNode }) {
   return (
@@ -58,7 +57,6 @@ export function PageHero({
 }) {
   return (
     <section className="page-hero">
-      <Aurora variant="soft" />
       <div className={`wrap page-hero__inner ${visual ? "page-hero__inner--visual" : ""}`}>
         <div className="page-hero__copy">
           <Appear>
